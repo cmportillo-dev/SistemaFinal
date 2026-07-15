@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Sistema de gestión metalmecánica para optimizar producción, controlar costos e inventario. MetalGest.">
+    <meta property="og:title" content="MetalGest | Sistema de Gestión Metalmecánica">
+    <meta property="og:description"
+        content="Sistema de gestión metalmecánica integral. Optimiza la producción y reduce costos.">
+    <meta property="og:image" content="assets/img/og-image.jpg">
+    <title>MetalGest | Sistema de Gestión Metalmecánica</title>
+
+    <!-- Favicon (SVG base64 o inline simulado) -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><path fill=%22%232E75B6%22 d=%22M95.6,44.2l-9.8-1.5c-0.8-2.9-2.1-5.7-3.8-8.2l5.8-8.1c1-1.4,0.8-3.3-0.5-4.4l-7.4-7.4c-1.1-1.1-2.9-1.4-4.4-0.5l-8.1,5.8c-2.5-1.7-5.3-3-8.2-3.8l-1.5-9.8C57.4,5,56,4,54.4,4h-8.8c-1.6,0-3,1-3.2,2.3L41,16.1c-2.9,0.8-5.7,2.1-8.2,3.8l-8.1-5.8c-1.4-1-3.3-0.8-4.4,0.5l-7.4,7.4c-1.1,1.1-1.4,2.9-0.5,4.4l5.8,8.1c-1.7,2.5-3,5.3-3.8,8.2l-9.8,1.5C3,44.6,2,46,2,47.6v8.8c0,1.6,1,3,2.3,3.2l9.8,1.5c0.8,2.9,2.1,5.7,3.8,8.2l-5.8,8.1c-1,1.4-0.8,3.3,0.5,4.4l7.4,7.4c1.1,1.1,2.9,1.4,4.4,0.5l8.1-5.8c2.5,1.7,5.3,3,8.2,3.8l1.5,9.8C42.6,95,44,96,45.6,96h8.8c1.6,0,3-1,3.2-2.3l1.5-9.8c2.9-0.8,5.7-2.1,8.2-3.8l8.1,5.8c1.4,1,3.3,0.8,4.4-0.5l7.4-7.4c1.1-1.1,1.4-2.9,0.5-4.4l-5.8-8.1c1.7-2.5,3-5.3,3.8-8.2l9.8-1.5c1.4-0.2,2.3-1.6,2.3-3.2v-8.8C98,46,97,44.6,95.6,44.2z M50,71c-11.6,0-21-9.4-21-21s9.4-21,21-21s21,9.4,21,21S61.6,71,50,71z%22/></svg>">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap"
+        rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/hero.css">
+    <link rel="stylesheet" href="css/features.css">
+    <link rel="stylesheet" href="css/gallery.css">
+    <link rel="stylesheet" href="css/contact.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+    <!-- 1. ENCABEZADO (Navbar): Barra superior con logotipo, enlaces de navegación y botón para solicitar demostración. -->
+    <header id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-brand">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+                    <path
+                        d="M95.6,44.2l-9.8-1.5c-0.8-2.9-2.1-5.7-3.8-8.2l5.8-8.1c1-1.4,0.8-3.3-0.5-4.4l-7.4-7.4c-1.1-1.1-2.9-1.4-4.4-0.5l-8.1,5.8c-2.5-1.7-5.3-3-8.2-3.8l-1.5-9.8C57.4,5,56,4,54.4,4h-8.8c-1.6,0-3,1-3.2,2.3L41,16.1c-2.9,0.8-5.7,2.1-8.2,3.8l-8.1-5.8c-1.4-1-3.3-0.8-4.4,0.5l-7.4,7.4c-1.1,1.1-1.4,2.9-0.5,4.4l5.8,8.1c-1.7,2.5-3,5.3-3.8,8.2l-9.8,1.5C3,44.6,2,46,2,47.6v8.8c0,1.6,1,3,2.3,3.2l9.8,1.5c0.8,2.9,2.1,5.7,3.8,8.2l-5.8,8.1c-1,1.4-0.8,3.3,0.5,4.4l7.4,7.4c1.1,1.1,2.9,1.4,4.4,0.5l8.1-5.8c2.5,1.7,5.3,3,8.2,3.8l1.5,9.8C42.6,95,44,96,45.6,96h8.8c1.6,0,3-1,3.2-2.3l1.5-9.8c2.9-0.8,5.7-2.1,8.2-3.8l8.1,5.8c1.4,1,3.3,0.8,4.4-0.5l7.4-7.4c1.1-1.1,1.4-2.9,0.5-4.4l-5.8-8.1c1.7-2.5,3-5.3,3.8-8.2l9.8-1.5c1.4-0.2,2.3-1.6,2.3-3.2v-8.8C98,46,97,44.6,95.6,44.2z M50,71c-11.6,0-21-9.4-21-21s9.4-21,21-21s21,9.4,21,21S61.6,71,50,71z" />
+                </svg>
+                MetalGest
+            </a>
+
+            <nav class="nav-menu">
+                <a href="#inicio" class="nav-link active">Inicio</a>
+                <a href="#funcionalidades" class="nav-link">Funcionalidades</a>
+                <a href="#galeria" class="nav-link">Procesos</a>
+                <a href="#estadisticas" class="nav-link">Estadísticas</a>
+                <a href="#contacto" class="nav-link">Contacto</a>
+                <a href="login.php" class="nav-link">🔐 Acceder</a>
+                <a href="#contacto" class="btn-cta-nav">Solicitar Demo</a>
+            </nav>
+
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. INICIO (Hero Section): Primera pantalla que ve el usuario. Presenta el sistema (MetalGest Pro), su objetivo (optimizar producción y reducir costos) y llamadas a la acción inmediatas. -->
+        <section id="inicio" class="section-animate">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <span class="hero-badge">🏭 Sistema Industrial Profesional</span>
+                    <h1>Optimiza la producción y <span class="highlight">reduce costos</span> en tu empresa
+                        metalmecánica</h1>
+                    <p>Integración total de presupuestos, órdenes de producción e inventario. Crece con precisión y
+                        trazabilidad en cada proceso.</p>
+
+                    <div class="hero-buttons">
+                        <a href="#contacto" class="btn-primary">Solicitar Presupuesto</a>
+                        <a href="#galeria" class="btn-secondary">Ver el Sistema</a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <span>1,200+ Órdenes</span>
+                        <span>|</span>
+                        <span>98% Precisión</span>
+                        <span>|</span>
+                        <span>40% Ahorro</span>
+                    </div>
+                </div>
+
+                <div class="hero-image">
+                    <!-- Inline SVG Simulando dashboard/producción -->
+                    <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="100%" height="100%" fill="none" />
+                        <!-- Marco -->
+                        <rect x="50" y="50" width="400" height="280" rx="10" fill="#F5F7FA" stroke="#CFD8DC"
+                            stroke-width="4" />
+                        <rect x="50" y="50" width="400" height="40" rx="10" fill="#1A3A5C" />
+                        <circle cx="70" cy="70" r="5" fill="#E65100" />
+                        <circle cx="90" cy="70" r="5" fill="#2E75B6" />
+                        <circle cx="110" cy="70" r="5" fill="#2E7D32" />
+                        <!-- Sidebar -->
+                        <rect x="50" y="90" width="80" height="240" fill="#263238" />
+                        <rect x="60" y="110" width="60" height="10" rx="2" fill="#2E75B6" />
+                        <rect x="60" y="140" width="60" height="10" rx="2" fill="#3B4A54" />
+                        <rect x="60" y="170" width="60" height="10" rx="2" fill="#3B4A54" />
+                        <!-- Gráficos Main -->
+                        <rect x="150" y="110" width="130" height="80" rx="5" fill="#FFFFFF" stroke="#CFD8DC"
+                            stroke-width="2" />
+                        <rect x="160" y="160" width="20" height="20" fill="#2E75B6" />
+                        <rect x="190" y="140" width="20" height="40" fill="#2E75B6" />
+                        <rect x="220" y="120" width="20" height="60" fill="#2E75B6" />
+
+                        <rect x="300" y="110" width="130" height="80" rx="5" fill="#FFFFFF" stroke="#CFD8DC"
+                            stroke-width="2" />
+                        <circle cx="365" cy="150" r="25" fill="#2E7D32" stroke="#FFFFFF" stroke-width="8" />
+
+                        <!-- Tabla Inferior -->
+                        <rect x="150" y="210" width="280" height="100" rx="5" fill="#FFFFFF" stroke="#CFD8DC"
+                            stroke-width="2" />
+                        <rect x="150" y="210" width="280" height="25" fill="#EAEFF4" />
+                        <rect x="160" y="250" width="260" height="5" fill="#CFD8DC" />
+                        <rect x="160" y="270" width="260" height="5" fill="#CFD8DC" />
+                        <rect x="160" y="290" width="260" height="5" fill="#CFD8DC" />
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PROBLEMA Y SOLUCIÓN: Contrasta las pérdidas de la gestión manual tradicional (costos mal estimados, quiebre de inventario) frente a los beneficios de MetalGest Pro (costeo exacto, inventario preventivo). -->
+        <section id="problema" class="section-animate">
+            <div class="info-column">
+                <h3><span class="info-icon">❌</span> La gestión manual genera pérdidas</h3>
+
+                <article class="info-card problem-card">
+                    <div class="info-content">
+                        <h4>Presupuestos con errores</h4>
+                        <p>Cálculo subjetivo y planillas desactualizadas que generan pérdidas económicas en cada
+                            proyecto.</p>
+                    </div>
+                </article>
+
+                <article class="info-card problem-card">
+                    <div class="info-content">
+                        <h4>Inventario descontrolado</h4>
+                        <p>Falta de visibilidad de stock real, provocando paros de producción por falta de materiales
+                            críticos.</p>
+                    </div>
+                </article>
+
+                <article class="info-card problem-card">
+                    <div class="info-content">
+                        <h4>Procesos sin integración</h4>
+                        <p>Datos duplicados entre departamentos, provocando incoherencias y pérdida de información
+                            valiosa.</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="info-column">
+                <h3><span class="info-icon">✅</span> MetalGest Pro resuelve todo</h3>
+
+                <article class="info-card solution-card">
+                    <div class="info-content">
+                        <h4>Automatización de costos</h4>
+                        <p>Cálculo en tiempo real integrando mano de obra, materiales directos y costos indirectos de
+                            fabricación.</p>
+                    </div>
+                </article>
+
+                <article class="info-card solution-card">
+                    <div class="info-content">
+                        <h4>Control de inventario</h4>
+                        <p>Gestión automatizada con alertas de stock mínimo para reposición preventiva de insumos y
+                            materia prima.</p>
+                    </div>
+                </article>
+
+                <article class="info-card solution-card">
+                    <div class="info-content">
+                        <h4>Órdenes integradas</h4>
+                        <p>Trazabilidad completa de la orden de producción: desde el pedido del cliente hasta la entrega
+                            final.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 4. FUNCIONALIDADES PRINCIPALES (Módulos): Lista los 4 pilares operativos del sistema: Producción (estados de órdenes), Inventario (alertas de stock), Costeo Automatizado y Base de Clientes. -->
+        <section id="funcionalidades" class="section-animate">
+            <h2>Módulos del Sistema</h2>
+            <div class="features-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <span>🏭</span>
+                    </div>
+                    <h3>Gestión de Producción</h3>
+                    <p>Registra y controla órdenes de producción con estados en tiempo real: Pendiente &rarr; En Proceso
+                        &rarr; Terminado</p>
+                </div>
+
+                <div class="feature-card" style="transition-delay: 100ms;">
+                    <div class="feature-icon-wrapper">
+                        <span>📦</span>
+                    </div>
+                    <h3>Control de Materiales</h3>
+                    <p>Inventario actualizado automáticamente. Alertas de stock mínimo. Trazabilidad del consumo por
+                        orden.</p>
+                </div>
+
+                <div class="feature-card" style="transition-delay: 200ms;">
+                    <div class="feature-icon-wrapper">
+                        <span>💰</span>
+                    </div>
+                    <h3>Cálculo de Costos</h3>
+                    <p>Costo total automático: mano de obra + materiales consumidos + costos indirectos. Sin fórmulas
+                        manuales.</p>
+                </div>
+
+                <div class="feature-card" style="transition-delay: 300ms;">
+                    <div class="feature-icon-wrapper">
+                        <span>👥</span>
+                    </div>
+                    <h3>Gestión de Clientes</h3>
+                    <p>Registro completo de clientes, historial de órdenes y presupuestos personalizados por proyecto.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 5. PROCESOS Y RECURSOS (Galería Interactiva): Cuadrícula dinámica controlada por js/gallery.js. Permite filtrar órdenes, materiales (con alertas rojas si hay stock crítico) y maquinarias de la fábrica. -->
+        <section id="galeria" class="section-animate">
+            <h2>Procesos y Recursos</h2>
+
+            <div class="gallery-filters">
+                <button class="filtro-btn active" data-filtro="todos">Todos</button>
+                <button class="filtro-btn" data-filtro="ordenes">Órdenes de Producción</button>
+                <button class="filtro-btn" data-filtro="materiales">Materiales e Inventario</button>
+                <button class="filtro-btn" data-filtro="maquinas">Maquinaria</button>
+            </div>
+
+            <div id="galeria-grid">
+                <!-- Se inyectan desde gallery.js -->
+            </div>
+        </section>
+
+        <!-- 6. RENDIMIENTO GLOBAL (Métricas y Gráficos): Muestra contadores que suben de valor solos al bajar y 3 gráficos dinámicos (barras, dona y líneas) renderizados usando la librería Chart.js. -->
+        <section id="estadisticas" class="section-animate">
+            <div class="stats-container">
+                <h2>Rendimiento Global</h2>
+
+                <div class="counters-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="cnt-ordenes">0+</div>
+                        <div class="stat-label">Órdenes Completadas</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="cnt-clientes">0</div>
+                        <div class="stat-label">Clientes Satisfechos</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="cnt-ahorro">0%</div>
+                        <div class="stat-label">Ahorro en Materiales</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="cnt-precision">0%</div>
+                        <div class="stat-label">Precisión en Costos</div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>Producción Mensual (Órdenes Completadas)</h3>
+                        <canvas id="chart-produccion"></canvas>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Distribución de Costos (Abril 2026)</h3>
+                        <!-- Contenedor extra para que la dona no quede enorme -->
+                        <div style="max-width: 300px; margin: 0 auto;">
+                            <canvas id="chart-costos"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card" style="grid-column: 1 / -1;">
+                        <h3>Evolución de Costos (Materiales vs Mano de Obra)</h3>
+                        <!-- Aumento altura para destacar -->
+                        <div style="height: 300px; width: 100%;">
+                            <canvas id="chart-tendencia"
+                                style="height:100% !important; width:100% !important;"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. REGISTRO Y CONTACTO (Formulario): Canal de comunicación directo validado por js/form.js para impedir envíos incompletos o erróneos. -->
+        <section id="contacto" class="section-animate">
+            <h2 style="margin-bottom: 0.5rem;">Potencia tu industria hoy</h2>
+            <p class="subtitulo-seccion">Solicita una demo o envíanos tu consulta</p>
+
+            <div class="contact-container">
+                <form id="contacto-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nombre">Nombre Completo *</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Ej: Carlos Portillo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="empresa">Empresa</label>
+                            <input type="text" id="empresa" name="empresa" placeholder="Nombre de su industria">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" placeholder="correo@empresa.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono">Teléfono</label>
+                            <input type="tel" id="telefono" name="telefono" placeholder="+595 900 000000">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="servicio">Tipo de Servicio *</label>
+                        <select id="servicio" name="servicio" required>
+                            <option value="">Seleccione una opción...</option>
+                            <option value="presupuesto">Presupuesto personalizado</option>
+                            <option value="gestion">Gestión de producción</option>
+                            <option value="inventario">Control de inventario</option>
+                            <option value="consulta">Consulta general</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mensaje">Mensaje *</label>
+                        <textarea id="mensaje" name="mensaje" placeholder="Describa sus necesidades operativas..."
+                            required minlength="20"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Enviar Consulta</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 8. FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4 style="display: flex; align-items: center; gap: 8px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="24" height="24"
+                        fill="var(--accent)">
+                        <path
+                            d="M95.6,44.2l-9.8-1.5c-0.8-2.9-2.1-5.7-3.8-8.2l5.8-8.1c1-1.4,0.8-3.3-0.5-4.4l-7.4-7.4c-1.1-1.1-2.9-1.4-4.4-0.5l-8.1,5.8c-2.5-1.7-5.3-3-8.2-3.8l-1.5-9.8C57.4,5,56,4,54.4,4h-8.8c-1.6,0-3,1-3.2,2.3L41,16.1c-2.9,0.8-5.7,2.1-8.2,3.8l-8.1-5.8c-1.4-1-3.3-0.8-4.4,0.5l-7.4,7.4c-1.1,1.1-1.4,2.9-0.5,4.4l5.8,8.1c-1.7,2.5-3,5.3-3.8,8.2l-9.8,1.5C3,44.6,2,46,2,47.6v8.8c0,1.6,1,3,2.3,3.2l9.8,1.5c0.8,2.9,2.1,5.7,3.8,8.2l-5.8,8.1c-1,1.4-0.8,3.3,0.5,4.4l7.4,7.4c1.1,1.1,2.9,1.4,4.4,0.5l8.1-5.8c2.5,1.7,5.3,3,8.2,3.8l1.5,9.8C42.6,95,44,96,45.6,96h8.8c1.6,0,3-1,3.2-2.3l1.5-9.8c2.9-0.8,5.7-2.1,8.2-3.8l8.1,5.8c1.4,1,3.3,0.8,4.4-0.5l7.4-7.4c1.1-1.1,1.4-2.9,0.5-4.4l-5.8-8.1c1.7-2.5,3-5.3,3.8-8.2l9.8-1.5c1.4-0.2,2.3-1.6,2.3-3.2v-8.8C98,46,97,44.6,95.6,44.2z M50,71c-11.6,0-21-9.4-21-21s9.4-21,21-21s21,9.4,21,21S61.6,71,50,71z" />
+                    </svg>
+                    MetalGest 
+                </h4>
+                <p style="font-size: var(--text-small); color: #CFD8DC;">Soluciones de software integrales para el
+                    sector metalmecánico.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#funcionalidades">Funcionalidades</a></li>
+                    <li><a href="#galeria">Procesos</a></li>
+                    <li><a href="#estadisticas">Estadísticas</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Servicios</h4>
+                <ul>
+                    <li><a href="#contacto">Soporte Técnico</a></li>
+                    <li><a href="#contacto">Solicitar Demo</a></li>
+                    <li><a href="#contacto">Consultoría</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <ul style="color: #CFD8DC; font-size: var(--text-small);">
+                    <li>📧 info@metalgest.com.py</li>
+                    <li>📱 +595 900 123456</li>
+                    <li>📍 Villarrica, Paraguay</li>
+                </ul>
+                <div class="social-links" style="margin-top: 1rem;">
+                    <!-- SVG placeholders para redes sociales -->
+                    <a href="#" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 MetalGest &middot; Sistema desarrollado por Carlos Portillo &amp; Jorge Alvarenga &middot;
+            UNVES Facultad Politécnica
+        </div>
+    </footer>
+
+    <!-- Volver arriba (aparece con scroll via JS NavBar) -->
+    <button id="btn-top" aria-label="Volver arriba">
+        &uarr;
+    </button>
+
+    <!-- Modal para Galería -->
+    <div id="modal-overlay">
+        <div id="modal-content">
+            <!-- Inyectado desde JS -->
+        </div>
+    </div>
+
+    <!-- 
+        EXPLICACIÓN DE BACKEND:
+        En un proyecto completo, 'js/data.js' no sería necesario porque los datos vendrían de un servidor real.
+        Los archivos 'js/gallery.js', 'js/stats.js' y 'js/form.js' utilizarían la instrucción 'fetch()'
+        para pedir y enviar datos reales a las APIs del servidor Backend.
+    -->
+    <!-- SCRIPTS EN ORDEN -->
+    <script src="js/data.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/stats.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/form.js"></script>
+</body>
+
+</html>

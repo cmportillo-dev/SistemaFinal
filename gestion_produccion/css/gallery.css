@@ -1,0 +1,200 @@
+/* gallery.css */
+#galeria {
+    background-color: var(--bg-light);
+}
+
+.gallery-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+}
+
+.filtro-btn {
+    padding: 0.5rem 1.5rem;
+    border-radius: 20px;
+    font-weight: var(--medium);
+    color: var(--text-main);
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+.filtro-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.filtro-btn.active {
+    background-color: var(--accent);
+    color: var(--white);
+    border-color: var(--accent);
+}
+
+#galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.gallery-card {
+    background-color: var(--white);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    box-shadow: var(--shadow-card);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.gallery-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+}
+
+.gallery-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+}
+
+.card-success::before { background-color: var(--success); }
+.card-warning::before { background-color: var(--warning); }
+.card-danger::before { background-color: var(--danger); }
+.card-accent::before { background-color: var(--accent); }
+
+.card-icon {
+    font-size: 2rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.card-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: var(--bold);
+}
+
+.badge-success { background-color: rgba(46, 125, 50, 0.1); color: var(--success); }
+.badge-warning { background-color: rgba(230, 81, 0, 0.1); color: var(--warning); }
+.badge-danger { background-color: rgba(198, 40, 40, 0.1); color: var(--danger); }
+.badge-accent { background-color: rgba(46, 117, 182, 0.1); color: var(--accent); }
+
+.card-title {
+    font-size: 1.1rem;
+    font-weight: var(--bold);
+    color: var(--primary);
+    margin-bottom: 0.25rem;
+}
+
+.card-subtitle {
+    font-size: var(--text-small);
+    color: #666;
+    margin-bottom: var(--spacing-sm);
+    font-weight: var(--medium);
+}
+
+.card-detail {
+    font-size: var(--text-small);
+    color: var(--text-main);
+    margin-bottom: var(--spacing-md);
+    flex-grow: 1;
+}
+
+.btn-ver-mas {
+    color: var(--accent);
+    font-weight: var(--semibold);
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;
+    transition: var(--transition);
+}
+
+.btn-ver-mas:hover {
+    color: var(--primary);
+    gap: 0.75rem;
+}
+
+/* Modal Overlay & Lightbox */
+#modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+}
+
+#modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+#modal-content {
+    background-color: var(--white);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    max-width: 600px;
+    width: 90%;
+    position: relative;
+    transform: translateY(50px) scale(0.95);
+    transition: var(--transition);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+#modal-overlay.active #modal-content {
+    transform: translateY(0) scale(1);
+}
+
+#close-modal {
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    font-size: 1.5rem;
+    color: var(--text-main);
+    transition: var(--transition);
+}
+
+#close-modal:hover {
+    color: var(--danger);
+}
+
+.modal-icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.modal-detail {
+    margin: var(--spacing-md) 0;
+    font-weight: var(--medium);
+}
+
+.modal-json {
+    background-color: var(--bg-dark);
+    color: var(--white);
+    padding: var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+    overflow-x: auto;
+    white-space: pre-wrap;
+}

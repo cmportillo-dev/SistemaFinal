@@ -1,0 +1,64 @@
+/* variables.css — Sistema de Diseño del Proyecto */
+
+/* 
+  Este archivo es como la "paleta de colores y estilos" del pintor. 
+  Definimos nombres sencillos (como --primary o --accent) para los colores, fuentes y sombras
+  que usará todo el sitio web. Si el día de mañana queremos cambiar el color azul del sistema
+  por un color verde, solo cambiamos el código de color en este archivo y se actualizará en toda la página automáticamente.
+*/
+:root {
+  /* Colores principales */
+  --primary: #1A3A5C;
+  /* Azul Acero Oscuro - Encabezados, sidebar */
+  --accent: #2E75B6;
+  /* Azul Industrial - Botones, links, activos */
+  --success: #2E7D32;
+  /* Verde Operativo - Completadas, confirmaciones */
+  --warning: #E65100;
+  /* Naranja Alerta - Stock bajo, pendientes */
+  --danger: #C62828;
+  /* Rojo Crítico - Errores, cancelaciones */
+  --bg-dark: #263238;
+  /* Gris Carbón - Navbar, sidebar */
+  --bg-light: #F5F7FA;
+  /* Gris Claro - Fondo general */
+  --text-main: #1C1C1E;
+  /* Negro Suave - Texto principal */
+  --border: #CFD8DC;
+  /* Gris Neutro - Bordes, separadores */
+  --white: #FFFFFF;
+  /* Blanco Puro - Tarjetas, texto sobre oscuro */
+
+  /* Tipografías */
+  --font-main: 'Inter', 'Roboto', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Tamaños tipográficos */
+  --text-h1: 2.5rem;
+  /* Ajustado un poco para mejor impacto visual */
+  --text-h2: 2rem;
+  --text-h3: 1.4rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+
+  /* Pesos */
+  --bold: 700;
+  --semibold: 600;
+  --medium: 500;
+  --regular: 400;
+
+  /* Espaciados */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+  --spacing-xl: 6rem;
+
+  /* Bordes y sombras */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.10);
+  --shadow-hover: 0 8px 32px rgba(46, 117, 182, 0.18);
+  --transition: all 0.3s ease;
+}

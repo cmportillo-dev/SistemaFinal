@@ -1,0 +1,92 @@
+/* features.css */
+#funcionalidades {
+    background-color: var(--white);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-md);
+}
+
+.feature-card {
+    background-color: var(--white);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg) var(--spacing-md);
+    box-shadow: var(--shadow-card);
+    border-top: 4px solid var(--accent);
+    transition: var(--transition);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.feature-icon-wrapper {
+    width: 80px;
+    height: 80px;
+    background-color: var(--bg-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--spacing-md);
+    transition: var(--transition);
+}
+
+.feature-icon-wrapper svg,
+.feature-icon-wrapper span {
+    font-size: 40px;
+    color: var(--accent);
+    fill: var(--accent);
+    width: 40px;
+    height: 40px;
+}
+
+.feature-card h3 {
+    font-size: 1.25rem;
+    font-weight: var(--semibold);
+    color: var(--primary);
+    margin-bottom: var(--spacing-sm);
+    transition: var(--transition);
+}
+
+.feature-card p {
+    font-size: var(--text-small);
+    color: var(--text-main);
+    transition: var(--transition);
+}
+
+/* Hover interactivo */
+.feature-card:hover {
+    background-color: var(--primary);
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover);
+}
+
+.feature-card:hover .feature-icon-wrapper {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.feature-card:hover .feature-icon-wrapper svg,
+.feature-card:hover .feature-icon-wrapper span {
+    color: var(--white);
+    fill: var(--white);
+}
+
+.feature-card:hover h3,
+.feature-card:hover p {
+    color: var(--white);
+}
+
+@media (max-width: 1024px) {
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+}
